@@ -1,0 +1,246 @@
+{
+  "version": 10,
+  "include": ["../../common/CMakePresets.json"],
+  "configurePresets": [
+    {
+      "name": "windows-base",
+      "hidden": true,
+      "inherits": ["default"],
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_PROJECT_TOP_LEVEL_INCLUDES": "${sourceDir}/tool/cmake/platform/common/SetMSVCRuntime.cmake;${sourceDir}/tool/cmake/dependencies.cmake",
+        "CMAKE_MSVC_DEBUG_INFORMATION_FORMAT": "$<$<CONFIG:Debug,Development>:ProgramDatabase>"
+      }
+    },
+    {
+      "name": "windows-development",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_C_FLAGS_DEVELOPMENT": "/O2 /Ob2",
+        "CMAKE_CXX_FLAGS_DEVELOPMENT": "/O2 /Ob2",
+
+        "CMAKE_EXE_LINKER_FLAGS_DEVELOPMENT": "/DEBUG /INCREMENTAL:NO /OPT:REF /OPT:ICF",
+        "CMAKE_SHARED_LINKER_FLAGS_DEVELOPMENT": "/DEBUG /INCREMENTAL:NO /OPT:REF /OPT:ICF",
+        "CMAKE_MODULE_LINKER_FLAGS_DEVELOPMENT": "/DEBUG /INCREMENTAL:NO /OPT:REF /OPT:ICF",
+
+        "CMAKE_MAP_IMPORTED_CONFIG_DEVELOPMENT": "Release"
+      }
+    }
+
+    ,{
+      "name": "windows-x64-msvc-toolchain",
+      "hidden": true,
+      "inherits": ["windows-base"],
+
+      "architecture": {"value": "x64", "strategy": "external"},
+
+      "cacheVariables": {
+        "SYNODIC_BUILD_IDENTITY": "windows-x64-msvc",
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl",
+        "CMAKE_C_FLAGS_INIT": "/W4",
+        "CMAKE_CXX_FLAGS_INIT": "/W4"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "intelliSenseMode": "windows-msvc-x64"
+        }
+      }
+    }
+
+    ,{
+      "name": "debug",
+      "displayName": "windows-x64-msvc Debug",
+      "binaryDir": "${sourceDir}/build/windows-x64-msvc/debug",
+      "inherits": ["windows-x64-msvc-toolchain"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug"}
+    }
+
+    ,{
+      "name": "development",
+      "displayName": "windows-x64-msvc Development",
+      "binaryDir": "${sourceDir}/build/windows-x64-msvc/development",
+      "inherits": ["windows-x64-msvc-toolchain", "windows-development"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Development"}
+    }
+
+    ,{
+      "name": "release",
+      "displayName": "windows-x64-msvc Release",
+      "binaryDir": "${sourceDir}/build/windows-x64-msvc/release",
+      "inherits": ["windows-x64-msvc-toolchain"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}
+    }
+
+
+    ,{
+      "name": "windows-arm64-msvc-toolchain",
+      "hidden": true,
+      "inherits": ["windows-base"],
+
+      "architecture": {"value": "arm64", "strategy": "external"},
+
+      "cacheVariables": {
+        "SYNODIC_BUILD_IDENTITY": "windows-arm64-msvc",
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl",
+        "CMAKE_C_FLAGS_INIT": "/W4",
+        "CMAKE_CXX_FLAGS_INIT": "/W4"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "intelliSenseMode": "windows-msvc-arm64"
+        }
+      }
+    }
+
+    ,{
+      "name": "arm64-debug",
+      "displayName": "windows-arm64-msvc Debug",
+      "binaryDir": "${sourceDir}/build/windows-arm64-msvc/debug",
+      "inherits": ["windows-arm64-msvc-toolchain"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug"}
+    }
+
+    ,{
+      "name": "arm64-development",
+      "displayName": "windows-arm64-msvc Development",
+      "binaryDir": "${sourceDir}/build/windows-arm64-msvc/development",
+      "inherits": ["windows-arm64-msvc-toolchain", "windows-development"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Development"}
+    }
+
+    ,{
+      "name": "arm64-release",
+      "displayName": "windows-arm64-msvc Release",
+      "binaryDir": "${sourceDir}/build/windows-arm64-msvc/release",
+      "inherits": ["windows-arm64-msvc-toolchain"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}
+    }
+
+
+  ],
+  "buildPresets": [
+
+
+
+    {"name": "debug", "configurePreset": "debug", "inherits": ["default"]}
+
+
+    ,{"name": "development", "configurePreset": "development", "inherits": ["default"]}
+
+
+    ,{"name": "release", "configurePreset": "release", "inherits": ["default"]}
+
+
+
+
+    ,{"name": "arm64-debug", "configurePreset": "arm64-debug", "inherits": ["default"]}
+
+
+    ,{"name": "arm64-development", "configurePreset": "arm64-development", "inherits": ["default"]}
+
+
+    ,{"name": "arm64-release", "configurePreset": "arm64-release", "inherits": ["default"]}
+
+
+
+  ],
+  "testPresets": [
+
+
+
+    {"name": "debug", "configurePreset": "debug", "inherits": ["default"]}
+
+
+    ,{"name": "development", "configurePreset": "development", "inherits": ["default"]}
+
+
+    ,{"name": "release", "configurePreset": "release", "inherits": ["default"]}
+
+
+
+
+
+    ,{"name": "arm64-debug", "configurePreset": "arm64-debug", "inherits": ["default"]}
+
+
+    ,{"name": "arm64-development", "configurePreset": "arm64-development", "inherits": ["default"]}
+
+
+    ,{"name": "arm64-release", "configurePreset": "arm64-release", "inherits": ["default"]}
+
+
+
+
+  ],
+  "workflowPresets": [
+
+
+
+    {
+      "name": "debug",
+      "steps": [
+        {"type": "configure", "name": "debug"},
+        {"type": "build", "name": "debug"},
+        {"type": "test", "name": "debug"}
+      ]
+    }
+
+
+    ,{
+      "name": "development",
+      "steps": [
+        {"type": "configure", "name": "development"},
+        {"type": "build", "name": "development"},
+        {"type": "test", "name": "development"}
+      ]
+    }
+
+
+    ,{
+      "name": "release",
+      "steps": [
+        {"type": "configure", "name": "release"},
+        {"type": "build", "name": "release"},
+        {"type": "test", "name": "release"}
+      ]
+    }
+
+
+
+
+    ,{
+      "name": "arm64-debug",
+      "steps": [
+        {"type": "configure", "name": "arm64-debug"},
+        {"type": "build", "name": "arm64-debug"},
+        {"type": "test", "name": "arm64-debug"}
+      ]
+    }
+
+
+    ,{
+      "name": "arm64-development",
+      "steps": [
+        {"type": "configure", "name": "arm64-development"},
+        {"type": "build", "name": "arm64-development"},
+        {"type": "test", "name": "arm64-development"}
+      ]
+    }
+
+
+    ,{
+      "name": "arm64-release",
+      "steps": [
+        {"type": "configure", "name": "arm64-release"},
+        {"type": "build", "name": "arm64-release"},
+        {"type": "test", "name": "arm64-release"}
+      ]
+    }
+
+
+
+  ]
+}

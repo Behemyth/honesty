@@ -10,7 +10,9 @@ on:
         description: Native identity to test
         type: choice
         required: true
+        default: all
         options:
+          - all
           - windows-x64-msvc
           - windows-arm64-msvc
           - linux-x64-clang-libcxx
@@ -28,7 +30,7 @@ concurrency:
 jobs:
   check:
     if: github.event_name != 'workflow_dispatch'
-    uses: Behemyth/.github/.github/workflows/native-check.yml@41a21464b96ad5b8fa0f409c9e80e69eca38aba0
+    uses: Behemyth/.github/.github/workflows/native-check.yml@05b17477cc4e549e228a8b432343ce5a646cebb2
     with:
       fast-install: pdm install -G native
       fast-uses-cmake: true
@@ -37,11 +39,11 @@ jobs:
 
   development-check:
     if: github.event_name == 'workflow_dispatch'
-    uses: Behemyth/.github/.github/workflows/native-check.yml@41a21464b96ad5b8fa0f409c9e80e69eca38aba0
+    uses: Behemyth/.github/.github/workflows/native-check.yml@05b17477cc4e549e228a8b432343ce5a646cebb2
     with:
       fast-install: pdm install -G native
       fast-uses-cmake: true
       fast-command: pdm lock --check && "$CMAKE_BINARY" --list-presets=all
       native-install: pdm install -G native
-      targeted: true
-      target-identity: ${{ inputs.identity }}
+      targeted: ${{ inputs.identity != 'all' }}
+      target-identity: ${{ inputs.identity != 'all' && inputs.identity || '' }}

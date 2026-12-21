@@ -7,14 +7,14 @@ version = 1
 [[packages]]
 name = "portability"
 repository = "Behemyth/portability"
-commit = "bc4827c1fb50c7b537aa6648bca1dbf1a5d6b5a5"
+commit = "8837707f920c9ac8467c210fc380293cbc55cdd3"
 
 [[packages]]
 name = "cppaste"
 repository = "Behemyth/cppaste"
-commit = "9d467b651306db98fdd8209d448e369404e9a38f"
+commit = "60ee8afc27c34ad157e3d57bdea76d08455dec07"
 
 [[packages]]
 name = "periapsis"
 repository = "Behemyth/periapsis"
-commit = "13706fa93953d02b4ba592309fbe4348e6fae2ec"
+commit = "c6cdea1cb7e7a0ac90ef55dcb637d05682f483f4"

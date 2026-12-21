@@ -1,0 +1,297 @@
+{
+  "version": 10,
+  "include": ["../../common/CMakePresets.json"],
+  "configurePresets": [
+    {
+      "name": "linux-base",
+      "hidden": true,
+      "inherits": ["default"],
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_PROJECT_TOP_LEVEL_INCLUDES": "${sourceDir}/tool/cmake/dependencies.cmake"
+      }
+    },
+    {
+      "name": "linux-development",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_C_FLAGS_DEVELOPMENT": "-O2 -g",
+        "CMAKE_CXX_FLAGS_DEVELOPMENT": "-O2 -g -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE",
+
+        "CMAKE_MAP_IMPORTED_CONFIG_DEVELOPMENT": "Release"
+      }
+    }
+
+    ,{
+      "name": "linux-x64-clang-libcxx-toolchain",
+      "hidden": true,
+      "inherits": ["linux-base"],
+
+      "cacheVariables": {
+        "SYNODIC_BUILD_IDENTITY": "linux-x64-clang-libcxx",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_C_FLAGS_INIT": "-Wall -Wextra -Wpedantic",
+        "CMAKE_CXX_FLAGS_INIT": "-Wall -Wextra -Wpedantic -stdlib=libc++",
+        "CMAKE_EXE_LINKER_FLAGS_INIT": "-stdlib=libc++",
+        "CMAKE_SHARED_LINKER_FLAGS_INIT": "-stdlib=libc++",
+        "CMAKE_MODULE_LINKER_FLAGS_INIT": "-stdlib=libc++"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "intelliSenseMode": "linux-clang-x64"
+        }
+      }
+    }
+
+    ,{
+      "name": "debug",
+      "displayName": "linux-x64-clang-libcxx Debug",
+      "binaryDir": "${sourceDir}/build/linux-x64-clang-libcxx/debug",
+      "inherits": ["linux-x64-clang-libcxx-toolchain"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug"}
+    }
+
+    ,{
+      "name": "development",
+      "displayName": "linux-x64-clang-libcxx Development",
+      "binaryDir": "${sourceDir}/build/linux-x64-clang-libcxx/development",
+      "inherits": ["linux-x64-clang-libcxx-toolchain", "linux-development"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Development"}
+    }
+
+    ,{
+      "name": "release",
+      "displayName": "linux-x64-clang-libcxx Release",
+      "binaryDir": "${sourceDir}/build/linux-x64-clang-libcxx/release",
+      "inherits": ["linux-x64-clang-libcxx-toolchain"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}
+    }
+
+
+    ,{
+      "name": "linux-arm64-clang-libcxx-toolchain",
+      "hidden": true,
+      "inherits": ["linux-base"],
+
+      "cacheVariables": {
+        "SYNODIC_BUILD_IDENTITY": "linux-arm64-clang-libcxx",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_C_FLAGS_INIT": "-Wall -Wextra -Wpedantic",
+        "CMAKE_CXX_FLAGS_INIT": "-Wall -Wextra -Wpedantic -stdlib=libc++",
+        "CMAKE_EXE_LINKER_FLAGS_INIT": "-stdlib=libc++",
+        "CMAKE_SHARED_LINKER_FLAGS_INIT": "-stdlib=libc++",
+        "CMAKE_MODULE_LINKER_FLAGS_INIT": "-stdlib=libc++"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "intelliSenseMode": "linux-clang-arm64"
+        }
+      }
+    }
+
+    ,{
+      "name": "arm64-debug",
+      "displayName": "linux-arm64-clang-libcxx Debug",
+      "binaryDir": "${sourceDir}/build/linux-arm64-clang-libcxx/debug",
+      "inherits": ["linux-arm64-clang-libcxx-toolchain"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug"}
+    }
+
+    ,{
+      "name": "arm64-development",
+      "displayName": "linux-arm64-clang-libcxx Development",
+      "binaryDir": "${sourceDir}/build/linux-arm64-clang-libcxx/development",
+      "inherits": ["linux-arm64-clang-libcxx-toolchain", "linux-development"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Development"}
+    }
+
+    ,{
+      "name": "arm64-release",
+      "displayName": "linux-arm64-clang-libcxx Release",
+      "binaryDir": "${sourceDir}/build/linux-arm64-clang-libcxx/release",
+      "inherits": ["linux-arm64-clang-libcxx-toolchain"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}
+    }
+
+
+    ,{
+      "name": "linux-x64-clang-libcxx-sanitize-toolchain",
+      "hidden": true,
+      "inherits": ["linux-base"],
+
+      "cacheVariables": {
+        "SYNODIC_BUILD_IDENTITY": "linux-x64-clang-libcxx-sanitize",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_C_FLAGS_INIT": "-Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "CMAKE_CXX_FLAGS_INIT": "-Wall -Wextra -Wpedantic -stdlib=libc++ -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS_INIT": "-stdlib=libc++ -fsanitize=address,undefined",
+        "CMAKE_SHARED_LINKER_FLAGS_INIT": "-stdlib=libc++ -fsanitize=address,undefined",
+        "CMAKE_MODULE_LINKER_FLAGS_INIT": "-stdlib=libc++ -fsanitize=address,undefined"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "intelliSenseMode": "linux-clang-x64"
+        }
+      }
+    }
+
+    ,{
+      "name": "sanitize",
+      "displayName": "linux-x64-clang-libcxx-sanitize Debug",
+      "binaryDir": "${sourceDir}/build/linux-x64-clang-libcxx-sanitize/debug",
+      "inherits": ["linux-x64-clang-libcxx-sanitize-toolchain"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug"}
+    }
+
+
+  ],
+  "buildPresets": [
+
+
+
+    {"name": "debug", "configurePreset": "debug", "inherits": ["default"]}
+
+
+    ,{"name": "development", "configurePreset": "development", "inherits": ["default"]}
+
+
+    ,{"name": "release", "configurePreset": "release", "inherits": ["default"]}
+
+
+
+
+    ,{"name": "arm64-debug", "configurePreset": "arm64-debug", "inherits": ["default"]}
+
+
+    ,{"name": "arm64-development", "configurePreset": "arm64-development", "inherits": ["default"]}
+
+
+    ,{"name": "arm64-release", "configurePreset": "arm64-release", "inherits": ["default"]}
+
+
+
+
+    ,{"name": "sanitize", "configurePreset": "sanitize", "inherits": ["default"]}
+
+
+
+  ],
+  "testPresets": [
+
+
+
+    {"name": "debug", "configurePreset": "debug", "inherits": ["default"]}
+
+
+    ,{"name": "development", "configurePreset": "development", "inherits": ["default"]}
+
+
+    ,{"name": "release", "configurePreset": "release", "inherits": ["default"]}
+
+
+
+
+
+    ,{"name": "arm64-debug", "configurePreset": "arm64-debug", "inherits": ["default"]}
+
+
+    ,{"name": "arm64-development", "configurePreset": "arm64-development", "inherits": ["default"]}
+
+
+    ,{"name": "arm64-release", "configurePreset": "arm64-release", "inherits": ["default"]}
+
+
+
+
+
+    ,{"name": "sanitize", "configurePreset": "sanitize", "inherits": ["default"]}
+
+
+
+
+  ],
+  "workflowPresets": [
+
+
+
+    {
+      "name": "debug",
+      "steps": [
+        {"type": "configure", "name": "debug"},
+        {"type": "build", "name": "debug"},
+        {"type": "test", "name": "debug"}
+      ]
+    }
+
+
+    ,{
+      "name": "development",
+      "steps": [
+        {"type": "configure", "name": "development"},
+        {"type": "build", "name": "development"},
+        {"type": "test", "name": "development"}
+      ]
+    }
+
+
+    ,{
+      "name": "release",
+      "steps": [
+        {"type": "configure", "name": "release"},
+        {"type": "build", "name": "release"},
+        {"type": "test", "name": "release"}
+      ]
+    }
+
+
+
+
+    ,{
+      "name": "arm64-debug",
+      "steps": [
+        {"type": "configure", "name": "arm64-debug"},
+        {"type": "build", "name": "arm64-debug"},
+        {"type": "test", "name": "arm64-debug"}
+      ]
+    }
+
+
+    ,{
+      "name": "arm64-development",
+      "steps": [
+        {"type": "configure", "name": "arm64-development"},
+        {"type": "build", "name": "arm64-development"},
+        {"type": "test", "name": "arm64-development"}
+      ]
+    }
+
+
+    ,{
+      "name": "arm64-release",
+      "steps": [
+        {"type": "configure", "name": "arm64-release"},
+        {"type": "build", "name": "arm64-release"},
+        {"type": "test", "name": "arm64-release"}
+      ]
+    }
+
+
+
+
+    ,{
+      "name": "sanitize",
+      "steps": [
+        {"type": "configure", "name": "sanitize"},
+        {"type": "build", "name": "sanitize"},
+        {"type": "test", "name": "sanitize"}
+      ]
+    }
+
+
+
+  ]
+}

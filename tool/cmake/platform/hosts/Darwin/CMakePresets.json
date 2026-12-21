@@ -1,0 +1,141 @@
+{
+  "version": 10,
+  "include": ["../../common/CMakePresets.json"],
+  "configurePresets": [
+    {
+      "name": "macos-base",
+      "hidden": true,
+      "inherits": ["default"],
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_PROJECT_TOP_LEVEL_INCLUDES": "${sourceDir}/tool/cmake/dependencies.cmake"
+      }
+    },
+    {
+      "name": "macos-development",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_C_FLAGS_DEVELOPMENT": "-O2 -g",
+        "CMAKE_CXX_FLAGS_DEVELOPMENT": "-O2 -g -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE",
+
+        "CMAKE_MAP_IMPORTED_CONFIG_DEVELOPMENT": "Release"
+      }
+    }
+
+    ,{
+      "name": "macos-arm64-clang-libcxx-toolchain",
+      "hidden": true,
+      "inherits": ["macos-base"],
+
+      "cacheVariables": {
+        "SYNODIC_BUILD_IDENTITY": "macos-arm64-clang-libcxx",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_C_FLAGS_INIT": "-Wall -Wextra -Wpedantic",
+        "CMAKE_CXX_FLAGS_INIT": "-Wall -Wextra -Wpedantic -stdlib=libc++",
+        "CMAKE_EXE_LINKER_FLAGS_INIT": "-stdlib=libc++",
+        "CMAKE_SHARED_LINKER_FLAGS_INIT": "-stdlib=libc++",
+        "CMAKE_MODULE_LINKER_FLAGS_INIT": "-stdlib=libc++"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "intelliSenseMode": "macos-clang-arm64"
+        }
+      }
+    }
+
+    ,{
+      "name": "debug",
+      "displayName": "macos-arm64-clang-libcxx Debug",
+      "binaryDir": "${sourceDir}/build/macos-arm64-clang-libcxx/debug",
+      "inherits": ["macos-arm64-clang-libcxx-toolchain"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug"}
+    }
+
+    ,{
+      "name": "development",
+      "displayName": "macos-arm64-clang-libcxx Development",
+      "binaryDir": "${sourceDir}/build/macos-arm64-clang-libcxx/development",
+      "inherits": ["macos-arm64-clang-libcxx-toolchain", "macos-development"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Development"}
+    }
+
+    ,{
+      "name": "release",
+      "displayName": "macos-arm64-clang-libcxx Release",
+      "binaryDir": "${sourceDir}/build/macos-arm64-clang-libcxx/release",
+      "inherits": ["macos-arm64-clang-libcxx-toolchain"],
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}
+    }
+
+
+  ],
+  "buildPresets": [
+
+
+
+    {"name": "debug", "configurePreset": "debug", "inherits": ["default"]}
+
+
+    ,{"name": "development", "configurePreset": "development", "inherits": ["default"]}
+
+
+    ,{"name": "release", "configurePreset": "release", "inherits": ["default"]}
+
+
+
+  ],
+  "testPresets": [
+
+
+
+    {"name": "debug", "configurePreset": "debug", "inherits": ["default"]}
+
+
+    ,{"name": "development", "configurePreset": "development", "inherits": ["default"]}
+
+
+    ,{"name": "release", "configurePreset": "release", "inherits": ["default"]}
+
+
+
+
+  ],
+  "workflowPresets": [
+
+
+
+    {
+      "name": "debug",
+      "steps": [
+        {"type": "configure", "name": "debug"},
+        {"type": "build", "name": "debug"},
+        {"type": "test", "name": "debug"}
+      ]
+    }
+
+
+    ,{
+      "name": "development",
+      "steps": [
+        {"type": "configure", "name": "development"},
+        {"type": "build", "name": "development"},
+        {"type": "test", "name": "development"}
+      ]
+    }
+
+
+    ,{
+      "name": "release",
+      "steps": [
+        {"type": "configure", "name": "release"},
+        {"type": "build", "name": "release"},
+        {"type": "test", "name": "release"}
+      ]
+    }
+
+
+
+  ]
+}
