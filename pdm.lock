@@ -5,7 +5,7 @@
 groups = ["default", "config", "docs", "lint", "native", "test"]
 strategy = ["inherit_metadata"]
 lock_version = "4.5.1"
-content_hash = "sha256:4581d5af502e55110fc03d81c3d9381546883d8087ee765c8ab55c650616599b"
+content_hash = "sha256:5c6d40cc3dce80d039553eef300645ce45b2b424422fd46002cd7b19480827f3"
 
 [[metadata.targets]]
 requires_python = ">=3.15"
@@ -298,11 +298,11 @@ files = [
 
 [[package]]
 name = "cppython"
-version = "0.1.dev203"
+version = "0.1.dev204"
 requires_python = ">=3.15"
 git = "https://github.com/Behemyth/cppython.git"
-ref = "a4e451eeca096f9ce6ab97f2f2c6ecb799746bd1"
-revision = "a4e451eeca096f9ce6ab97f2f2c6ecb799746bd1"
+ref = "ca9455959a2993b84f7ab0cbe36ad6376a940674"
+revision = "ca9455959a2993b84f7ab0cbe36ad6376a940674"
 summary = "A Python management solution for C++ dependencies"
 groups = ["native"]
 dependencies = [
@@ -317,18 +317,18 @@ dependencies = [
 
 [[package]]
 name = "cppython"
-version = "0.1.dev203"
+version = "0.1.dev204"
 extras = ["cmake", "conan", "git"]
 requires_python = ">=3.15"
 git = "https://github.com/Behemyth/cppython.git"
-ref = "a4e451eeca096f9ce6ab97f2f2c6ecb799746bd1"
-revision = "a4e451eeca096f9ce6ab97f2f2c6ecb799746bd1"
+ref = "ca9455959a2993b84f7ab0cbe36ad6376a940674"
+revision = "ca9455959a2993b84f7ab0cbe36ad6376a940674"
 summary = "A Python management solution for C++ dependencies"
 groups = ["native"]
 dependencies = [
     "cmake>=4.3.4",
     "conan<2.34,>=2.30.0",
-    "cppython @ git+https://github.com/Behemyth/cppython.git@a4e451eeca096f9ce6ab97f2f2c6ecb799746bd1",
+    "cppython @ git+https://github.com/Behemyth/cppython.git@ca9455959a2993b84f7ab0cbe36ad6376a940674",
     "dulwich>=1.2.8",
 ]
 

@@ -23,7 +23,7 @@ test = ["pytest>=9.1.1", "pytest-cov>=7.1.0", "pytest-mock>=3.15.1"]
 docs = ["zensical>=0.0.51"]
 config = ["copier>=9.17.0"]
 native = [
-    "cppython[cmake,conan,git] @ git+https://github.com/Behemyth/cppython.git@a4e451eeca096f9ce6ab97f2f2c6ecb799746bd1",
+    "cppython[cmake,conan,git] @ git+https://github.com/Behemyth/cppython.git@ca9455959a2993b84f7ab0cbe36ad6376a940674",
     "ninja>=1.13.0",
 ]
 

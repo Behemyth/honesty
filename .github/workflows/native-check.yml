@@ -30,7 +30,7 @@ concurrency:
 jobs:
   check:
     if: github.event_name != 'workflow_dispatch'
-    uses: Behemyth/.github/.github/workflows/native-check.yml@05b17477cc4e549e228a8b432343ce5a646cebb2
+    uses: Behemyth/.github/.github/workflows/native-check.yml@ecb3dbbec1d0a1d46725b9fb2b13933074f4712d
     with:
       fast-install: pdm install -G native
       fast-uses-cmake: true
@@ -39,7 +39,7 @@ jobs:
 
   development-check:
     if: github.event_name == 'workflow_dispatch'
-    uses: Behemyth/.github/.github/workflows/native-check.yml@05b17477cc4e549e228a8b432343ce5a646cebb2
+    uses: Behemyth/.github/.github/workflows/native-check.yml@ecb3dbbec1d0a1d46725b9fb2b13933074f4712d
     with:
       fast-install: pdm install -G native
       fast-uses-cmake: true
