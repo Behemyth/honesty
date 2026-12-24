@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
-_commit: 3ad3662
+_commit: e600f30
 _src_path: gh:Behemyth/configuration
 use_benchmarks: false
 use_cmake_presets: true
